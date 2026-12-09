@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A realistic, interactive 3D horse rendered with Three.js — animated gaits, breed switching and a live sun.">
+  <title>Interactive 3D Horse · Three.js</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%90%B4%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D viewport (the WebGL canvas is appended here) -->
+  <div id="viewport"></div>
+
+  <!-- Top-left: title, breed info, controls hint, model credit -->
+  <header id="hud-info" class="panel">
+    <h1>Interactive 3D Horse <span class="tag">three.js</span></h1>
+    <p id="breed-blurb">&nbsp;</p>
+    <p id="controls-hint">Drag to orbit &middot; scroll to zoom &middot; click the horse to make it rear &middot; keys 1&ndash;6 switch animation</p>
+    <p id="credit">&nbsp;</p>
+  </header>
+
+  <!-- Top-right: settings -->
+  <div id="hud-settings" class="panel">
+    <label class="field">
+      <span class="field-label">Breed</span>
+      <select id="breed-select" aria-label="Horse breed"></select>
+    </label>
+    <label class="field">
+      <span class="field-label">Sun</span>
+      <input id="sun-slider" type="range" min="8" max="75" step="1" value="34" aria-label="Sun elevation in degrees">
+    </label>
+    <label class="field field-switch">
+      <input id="autorotate-toggle" type="checkbox" checked>
+      <span class="field-label">Auto-rotate</span>
+    </label>
+  </div>
+
+  <!-- Bottom: animation buttons (populated by js/main.js) -->
+  <nav id="anim-bar" aria-label="Horse animations"></nav>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="overlay">
+    <div class="card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-label">Preparing the paddock&hellip;</p>
+      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <p id="progress-text" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Fatal error overlay -->
+  <div id="fatal" class="overlay hidden">
+    <div class="card">
+      <h2>Something went wrong</h2>
+      <p id="fatal-message" class="muted"></p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="overlay">
+      <div class="card"><p>This demo requires JavaScript and WebGL.</p></div>
+    </div>
+  </noscript>
+
+  <script>
+    // Classic (non-module) boot guard: module scripts and local model files
+    // cannot be loaded from file:// URLs, so explain how to serve the page.
+    window.__appStarted = false;
+    (function () {
+      function showFatal(message) {
+        if (window.__fatalShown) return;   // first message wins (it is the most specific)
+        window.__fatalShown = true;
+        var overlay = document.getElementById('fatal');
+        document.getElementById('fatal-message').textContent = message;
+        overlay.classList.remove('hidden');
+        document.getElementById('loading').classList.add('hidden');
+      }
+      window.__showFatal = showFatal;
+
+      if (location.protocol === 'file:') {
+        showFatal(
+          'This page must be served over HTTP: browsers block module scripts and local ' +
+          'model files on file:// URLs. Run "python3 -m http.server 8000" in the project ' +
+          'folder (or ./start.sh), then open http://localhost:8000.'
+        );
+        return;
+      }
+      window.addEventListener('error', function (e) {
+        if (window.__appStarted) return;
+        var msg = e.message;
+        if (!msg && e.target && (e.target.src || e.target.href)) {
+          msg = 'Failed to load ' + (e.target.src || e.target.href);
+        }
+        showFatal('Failed to start: ' + (msg || 'unknown error'));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        if (window.__appStarted) return;
+        showFatal('Failed to start: ' + (e.reason && e.reason.message || e.reason || 'unknown error'));
+      });
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
