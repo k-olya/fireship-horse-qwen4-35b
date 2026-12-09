@@ -2,6 +2,8 @@
 
 this demo was one-shot by qwen4-35b-a3b ud-q4kxl with a 256k token context window.
 
+live at [https://k-olya.github.io/fireship-horse-qwen4-35b/](https://k-olya.github.io/fireship-horse-qwen4-35b/)
+
 it uses fireship's 3d horse prompt:
 
 ```
@@ -14,6 +16,7 @@ the result looks amazing at first glance, but the trick is that qwen downloaded 
 3) it did credit the author properly
 4) the end result rivals the best llms out there
 5) creating a better horse-generating llm likely involves including those same 3d models in the training dataset anyway
+
 i call it "adequately assessing capabilities and creatively using tools at hand" rather than cheating
 
 
