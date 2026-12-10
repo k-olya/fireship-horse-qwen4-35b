@@ -1,10 +1,11 @@
 /* ------------------------------------------------------------------ */
 /*  Interactive 3D Horse — Three.js                                    */
 /*                                                                     */
-/*  Loads realistic rigged horse models (glTF, "Horse pack" by         */
-/*  vinish.dev, CC BY 4.0), renders them in an atmospheric outdoor     */
-/*  scene with a physical sky, and exposes animated gaits, breed       */
-/*  switching, a live sun and full orbit-camera interaction.           */
+/*  Loads rigged horse models (glTF): the "Horse pack" by vinish.dev   */
+/*  (CC BY 4.0) plus one bay horse generated procedurally by           */
+/*  tools/horse/gen_horse.py, rendered in an atmospheric outdoor scene */
+/*  with a physical sky, and exposes animated gaits, breed switching,  */
+/*  a live sun and full orbit-camera interaction.                      */
 /*                                                                     */
 /*  No build step: plain ES modules, Three.js vendored in ./vendor.    */
 /*  Must be served over HTTP (see README.md / start.sh).               */
@@ -48,6 +49,14 @@ const BREEDS = [
     file: 'models/palomino-horse.glb',
     blurb: 'Golden palomino with a cream mane and tail, a blaze and white socks.',
     height: '1.55 m at the withers',
+  },
+  {
+    id: 'generated-bay',
+    name: 'Generated Bay Horse',
+    file: 'models/horse-bay.glb',
+    blurb: 'Procedurally generated bay horse — mesh, textures, rig and all six clips authored in Blender for this demo.',
+    height: '1.60 m at the withers',
+    credits: 'Generated Bay Horse — model, textures and animations generated procedurally for this demo (tools/horse/gen_horse.py).',
   },
 ];
 
@@ -649,7 +658,7 @@ function installHorse(gltf, breed) {
     actions,
     breed,
     height: box.max.y,
-    credits: gltf.asset?.copyright || `${breed.name} by vinish.dev, CC BY 4.0`,
+    credits: gltf.asset?.copyright || breed.credits || `${breed.name} by vinish.dev, CC BY 4.0`,
   };
 
   playAnimation('Idle', 0);

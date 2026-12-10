@@ -1,0 +1,4 @@
+# intermediate blends, baked textures and look-dev renders from the model
+# generator (regenerate with tools/horse/gen_horse.py)
+tools/horse/work/
+__pycache__/

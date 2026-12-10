@@ -27,10 +27,13 @@ _AI from now on_
 A realistic, interactive 3D horse in the browser. Built with [Three.js](https://threejs.org)
 (r160, vendored locally — **no build step, no CDN, works offline**).
 
-The horse is a fully rigged, PBR-textured glTF model with six baked animation
+The horses are fully rigged, PBR-textured glTF models with six baked animation
 clips (idle, walk, trot, gallop, graze, rear), rendered in an atmospheric
 outdoor scene with a physical sky, real-time shadows and image-based lighting
-generated from the sky itself.
+generated from the sky itself. Four of them are CC BY 4.0 models from
+vinish.dev; the fifth, **Generated Bay Horse**, is authored procedurally —
+mesh, textures, rig and animations by `tools/horse/gen_horse.py`
+(Blender as a Python module), not downloaded.
 
 ![screenshot](docs/screenshot.png)
 
@@ -57,7 +60,7 @@ Then open <http://localhost:8000>.
 | Zoom                  | scroll wheel / pinch                             |
 | Play an animation     | bottom bar buttons or keys **1–6**               |
 | Make the horse rear   | click/tap the horse (also key **6**)             |
-| Switch breed          | top-right dropdown (4 breeds)                    |
+| Switch breed          | top-right dropdown (4 CC BY 4.0 + 1 generated)  |
 | Move the sun          | top-right slider (sky, light, shadows & IBL update live) |
 | Auto-rotate           | top-right toggle (off by default if you prefer reduced motion) |
 
@@ -66,9 +69,16 @@ idle on its own.
 
 ## What's inside
 
-- **4 horse breeds** — Bay, Arabian, Friesian, Palomino — each ~100k triangles,
-  32-bone skeleton, 6 looping clips, PBR textures with clearcoat, real-world
-  scale (metres, hooves on y = 0, facing +Z).
+- **5 horses** — the "Horse pack" by vinish.dev (Bay, Arabian, Friesian,
+  Palomino — each ~100k triangles, 32-bone skeleton, 6 looping clips, PBR
+  textures with clearcoat, CC BY 4.0) plus a bay horse made from scratch by
+  the generator script: anatomical surfaces lofted from cross-section
+  stations, voxel-remeshed and smoothed (~127k triangles), a 25-bone skeleton
+  with automatic skin weights, PBR textures baked from procedural
+  position-masked shading (mottled bay coat, black points, mane/tail/hoof
+  masks, baked ambient occlusion) and six clips baked from procedural gaits
+  (IK foot targets for walk/trot/gallop, FK neck/head/tail, real-world scale:
+  metres, hooves on y = 0, facing +Z).
 - **Scene** — Preetham physical sky, ACES filmic tone mapping, PCF soft
   shadows, sky-derived environment map (`PMREMGenerator`), procedural
   tileable-noise ground with gentle hills, worn dirt patch, 320 instanced
@@ -87,6 +97,8 @@ index.html            page, import map, UI shell, boot guards
 css/style.css         UI styling
 js/main.js            the whole app (single commented ES module)
 models/*.glb          4 horse models (CC BY 4.0, see below)
+models/horse-bay.glb  the self-made horse (mesh + textures + rig + 6 clips)
+tools/horse/          gen_horse.py — the Blender/bpy generator for that model
 vendor/three/         Three.js r160 + OrbitControls, GLTFLoader, Sky,
                       BufferGeometryUtils (MIT)
 start.sh              tiny convenience server script
@@ -100,6 +112,11 @@ licensed under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
 (free for personal and commercial use with attribution — the credit line is
 also shown in the app and embedded in each file's `asset.copyright`).
+
+The fifth horse, **Generated Bay Horse**, its textures, rig and animations
+were **generated procedurally** for this demo by `tools/horse/gen_horse.py`
+(Blender as a Python module); a copy of one of the vinish.dev models was
+used only as an anatomical proportion reference while tuning the generator.
 
 Three.js is licensed under the MIT licence. Everything else in this repo was
 made for this demo and is provided as-is.
