@@ -35,7 +35,9 @@ vinish.dev; the fifth, **Generated Bay Horse**, is authored procedurally —
 mesh, textures, rig and animations by `tools/horse/gen_horse.py`
 (Blender as a Python module), not downloaded.
 
-![screenshot](docs/screenshot.png)
+| Human-made “Bay Horse” (CC BY 4.0, vinish.dev) | Generated Bay Horse (made by `tools/horse/gen_horse.py`) |
+| --- | --- |
+| ![](docs/screenshot-bay-horse.png) | ![](docs/screenshot-generated-bay.png) |
 
 ## Quick start
 
